@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manestore – Itens, contas e muito mais de Roblox</title>
+<meta name="description" content="Manestore: itens, contas e muito mais de Roblox, bem baratos.">
+<meta property="og:title" content="Manestore – Itens, contas e muito mais de Roblox">
+<meta property="og:description" content="Itens, contas e muito mais de Roblox, bem baratos.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#000;--carvao:#14100b;--borda:#2b2218;--amarelo:#ffc400;--laranja:#ff7a1a;--creme:#fbf1e4;--cinza:#b9ad9d;
+--titulo:'Kanit','Arial Black',Impact,sans-serif;--texto:'Barlow',system-ui,Arial,sans-serif;
+--comum:#9aa3ad;--incomum:#4cd964;--raro:#3aa0ff;--lendario:#b46bff;--mitico:#ff4d3d}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--preto);color:var(--creme);font-family:var(--texto);font-size:1.0625rem;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+.titulo{font-family:var(--titulo);font-style:italic;font-weight:900;line-height:1.02;letter-spacing:-.01em}
+.grad{background:linear-gradient(90deg,var(--amarelo),var(--laranja));-webkit-background-clip:text;background-clip:text;color:transparent}
+.estrela{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);background:var(--amarelo)}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+body::before,body::after{content:"";position:fixed;z-index:0;width:min(30vw,280px);aspect-ratio:1;pointer-events:none}
+body::before{top:0;left:0;background:linear-gradient(135deg,var(--amarelo) 0 30%,transparent 30%)}
+body::after{bottom:0;right:0;background:linear-gradient(-45deg,var(--amarelo) 0 22%,transparent 22%)}
+.brilho{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 40% at 75% 15%,rgba(255,122,26,.16),transparent 70%),radial-gradient(50% 35% at 10% 75%,rgba(255,196,0,.08),transparent 70%)}
+header,main,footer,.faixa{position:relative;z-index:1}
+
+/* abertura */
+#intro{position:fixed;inset:0;z-index:99;background:#000;display:grid;place-content:center;justify-items:center;gap:.8rem;animation:sai .5s ease 1.5s forwards}
+#intro img{width:150px;animation:pop .9s cubic-bezier(.2,1.4,.4,1) both}
+#intro p{font-size:2rem;animation:pop .9s .15s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+@keyframes sai{to{opacity:0;visibility:hidden}}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 0}
+.marca{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-size:1.7rem}
+.marca img{width:56px;height:52px;object-fit:contain;transition:transform .3s}
+.marca:hover img{transform:rotate(-8deg) scale(1.08)}
+.marca b{color:var(--creme)}
+.nav{display:flex;align-items:center;gap:.2rem}
+.nav a.l{text-decoration:none;font-weight:600;padding:.5rem .8rem;border-radius:99px;color:var(--cinza)}
+.nav a.l:hover{color:#000;background:var(--amarelo)}
+.menu{display:none;background:none;border:2px solid var(--borda);color:var(--creme);border-radius:10px;font-size:1.4rem;padding:.2rem .6rem;cursor:pointer}
+@media(max-width:900px){
+  .menu{display:block;margin-left:auto}
+  .nav{position:absolute;top:100%;left:0;right:0;background:#000;flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;border-bottom:1px solid var(--borda);display:none}
+  .nav.aberto{display:flex}
+  .nav a.l{padding:.8rem}
+}
+.off{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+/* botões */
+.botao{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;border:0;cursor:pointer;font-family:var(--titulo);font-style:italic;font-weight:800;font-size:1.1rem;padding:.85rem 1.6rem;border-radius:12px;background:linear-gradient(90deg,var(--amarelo),var(--laranja));color:#000;text-decoration:none;box-shadow:0 6px 0 #a34a00;transition:transform .15s,box-shadow .15s}
+.botao::after{content:"";position:absolute;top:0;left:-70%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:brilhar 3.8s ease-in-out infinite}
+@keyframes brilhar{0%,55%{left:-70%}100%{left:130%}}
+.botao:hover{transform:translateY(-2px);box-shadow:0 8px 0 #a34a00}
+.botao:active{transform:translateY(4px);box-shadow:0 2px 0 #a34a00}
+.botao.dc{background:#5865f2;color:#fff;box-shadow:0 6px 0 #3a43b3}
+.botao.dc:hover{box-shadow:0 8px 0 #3a43b3}.botao.dc:active{box-shadow:0 2px 0 #3a43b3}
+.botao.dc.p{padding:.55rem 1.1rem;font-size:1rem;box-shadow:0 4px 0 #3a43b3}
+.botao.vazado{background:none;color:var(--creme);box-shadow:inset 0 0 0 2px var(--amarelo)}
+.botao.vazado::after{display:none}
+.botao img{width:24px;height:auto}
+.botao.mini{font-size:.95rem;padding:.55rem 1rem;box-shadow:0 4px 0 #a34a00;width:100%}
+
+/* hero */
+.hero{display:grid;gap:1.5rem;align-items:center;padding:1.5rem 0 2.5rem;text-align:center}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:15ch;margin-inline:auto}
+.hero p{color:var(--cinza);max-width:42ch;margin:1.1rem auto 0;font-size:1.2rem}
+.cta{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1.7rem;padding-bottom:6px}
+.palco{position:relative;width:min(420px,80%);margin-inline:auto;aspect-ratio:1;display:grid;place-items:center}
+.palco::before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.5),rgba(255,196,0,.12) 55%,transparent 72%);animation:respira 4s ease-in-out infinite}
+.palco img{position:relative;z-index:1;width:92%;filter:drop-shadow(0 18px 30px rgba(255,122,26,.35));animation:entra 1s 1.6s cubic-bezier(.2,1.4,.4,1) both,flutua 5s 2.6s ease-in-out infinite}
+.palco .estrela{position:absolute;z-index:2;animation:brilha 2.6s ease-in-out infinite}
+.e1{width:36px;height:36px;top:8%;left:2%}
+.e2{width:24px;height:24px;top:46%;right:0;background:var(--laranja)!important;animation-delay:.8s!important}
+.e3{width:30px;height:30px;bottom:10%;left:8%;animation-delay:1.5s!important}
+@keyframes entra{from{transform:scale(.5) rotate(-10deg);opacity:0}}
+@keyframes flutua{50%{transform:translateY(-12px) rotate(-1deg)}}
+@keyframes respira{50%{transform:scale(1.08);opacity:.8}}
+@keyframes brilha{0%,100%{transform:scale(.6) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+@media(min-width:880px){
+  .hero{grid-template-columns:1.1fr 1fr;gap:3rem;text-align:left;padding:2.5rem 0 3.5rem}
+  .hero h1,.hero p{margin-left:0}
+  .cta{justify-content:flex-start}
+  .palco{width:100%}
+}
+
+/* faixa */
+.faixa{overflow:hidden;background:linear-gradient(90deg,var(--amarelo),var(--laranja));color:#000;transform:rotate(-1.2deg);margin:1rem -2vw 3rem;padding:.65rem 0;border-block:3px solid #000}
+.faixa div{display:flex;width:max-content;animation:corre 28s linear infinite}
+.faixa span{font-family:var(--titulo);font-style:italic;font-weight:800;font-size:1.2rem;padding-inline:1.4rem;white-space:nowrap}
+.faixa span::after{content:"✦";margin-left:2.8rem}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* seções */
+section.sec{padding:2.2rem 0 2.6rem}
+.sec h2{font-size:clamp(2rem,5.5vw,3.1rem)}
+.sec .sub{color:var(--cinza);margin:.5rem 0 1.8rem;max-width:56ch}
+.sec .cab{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.sec .cab .sub{margin-bottom:1.8rem}
+
+/* revelar ao rolar */
+.rev{opacity:0;transform:scale(.94) rotate(-.8deg)}
+.rev.in{opacity:1;transform:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,1.3,.4,1);transition-delay:calc(var(--i,0)*70ms)}
+
+/* cartões com brilho que segue o mouse */
+.glow{position:relative;overflow:hidden}
+.glow::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,196,0,.22),transparent 70%)}
+.glow:hover::before{opacity:1}
+
+.grade{display:grid;gap:1rem}
+.g4{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+.g2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+
+/* produtos */
+.prod{border:2px solid var(--borda);border-radius:20px;background:var(--carvao);padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;transition:border-color .2s,transform .2s}
+.prod:hover{border-color:var(--amarelo);transform:translateY(-4px)}
+.prod .vis{height:120px;display:grid;place-items:center;border-radius:14px;background:radial-gradient(70% 90% at 50% 40%,rgba(255,122,26,.3),transparent 75%);position:relative}
+.prod .emoji{font-size:3.6rem;animation:balanca 3.5s ease-in-out infinite}
+@keyframes balanca{50%{transform:translateY(-6px) rotate(5deg)}}
+.prod h3{font-size:1.45rem}
+.prod .d{color:var(--cinza);font-size:.98rem;flex:1}
+.prod .preco{font-weight:600}
+.selo{position:absolute;top:0;left:0;background:var(--amarelo);color:#000;font-weight:600;font-size:.78rem;padding:.15rem .6rem;border-radius:99px}
+.selo.cinza{background:#2b2218;color:var(--cinza);position:static;align-self:flex-start}
+
+/* categorias */
+.cat{border:2px solid var(--borda);border-radius:22px;background:var(--carvao);padding:1.4rem;text-decoration:none;display:flex;flex-direction:column;gap:.4rem;min-height:190px;transition:border-color .2s,transform .2s}
+.cat:hover{border-color:var(--amarelo);transform:translateY(-4px) rotate(-.6deg)}
+.cat .ico{font-size:2.6rem;line-height:1}
+.cat h3{font-size:1.7rem}.cat p{color:var(--cinza)}
+.cat.tr{opacity:.55;cursor:default}.cat.tr:hover{transform:none;border-color:var(--borda)}
+
+/* catálogo */
+.abas{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem;align-items:center}
+.chip{background:var(--carvao);border:2px solid var(--borda);color:var(--cinza);font:inherit;font-weight:600;padding:.5rem 1rem;border-radius:99px;cursor:pointer}
+.chip:hover{border-color:var(--amarelo);color:var(--creme)}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--amarelo);color:#000;border-color:var(--amarelo)}
+.chip.grande{font-family:var(--titulo);font-style:italic;font-weight:800;font-size:1.2rem;padding:.6rem 1.4rem}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.ferr{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem}
+.ferr input{flex:1 1 200px;min-width:0;background:var(--carvao);border:2px solid var(--borda);border-radius:12px;color:var(--creme);font:inherit;padding:.65rem .9rem}
+.ferr input:focus{border-color:var(--amarelo);outline:0}
+.painel[hidden]{display:none}
+.frutas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem}
+.fruta{--cor:var(--comum);background:var(--carvao);border:2px solid var(--borda);border-bottom:4px solid var(--cor);border-radius:18px;padding:1rem .8rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.4rem;position:relative;overflow:hidden;transition:transform .2s}
+.fruta:hover{transform:translateY(-4px)}
+.fruta>*{position:relative}
+.fruta .fundo{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 28%,color-mix(in srgb,var(--cor) 30%,transparent),transparent 70%)}
+.orbe{width:84px;height:84px;display:grid;place-items:center}
+.orbe img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.orbe .ph{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-family:var(--titulo);font-style:italic;font-weight:900;font-size:1.7rem;color:#000;background:radial-gradient(circle at 32% 28%,#fff8,transparent 40%),var(--cor);box-shadow:0 0 22px color-mix(in srgb,var(--cor) 60%,transparent)}
+.fruta h3{font-size:1.2rem}.raridade{font-size:.8rem;font-weight:600;color:var(--cor)}.fruta .preco{font-size:.9rem;color:var(--cinza)}
+.R-comum{--cor:var(--comum)}.R-incomum{--cor:var(--incomum)}.R-raro{--cor:var(--raro)}.R-lendario{--cor:var(--lendario)}.R-mitico{--cor:var(--mitico)}
+.nada{display:none;text-align:center;color:var(--cinza);padding:2rem}
+.conta{border:2px solid var(--borda);border-radius:20px;background:var(--carvao);padding:1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.conta h3{font-size:1.7rem}.conta ul{list-style:none;padding:0;color:var(--cinza)}
+.conta li{padding:.2rem 0 .2rem 1.6rem;position:relative}
+.conta li::before{content:"";position:absolute;left:0;top:.65rem;width:.8rem;height:.8rem;background:var(--amarelo);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+
+/* avaliações */
+.aval{border:2px solid var(--borda);border-radius:20px;background:var(--carvao);padding:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.estrelas{color:var(--amarelo);letter-spacing:.15rem;font-size:1.2rem}
+.aval .quem{font-weight:600}
+.vazia{border:2px dashed #3a2c1c;border-radius:22px;padding:2.4rem 1.5rem;text-align:center;background:var(--carvao)}
+.vazia .estrelas{font-size:2rem;opacity:.5}
+.vazia h3{font-size:1.7rem;margin:.6rem 0 .3rem}.vazia p{color:var(--cinza);margin-bottom:1.3rem}
+
+/* suporte */
+.sup{display:grid;gap:1.5rem}
+@media(min-width:860px){.sup{grid-template-columns:1fr 1.2fr;align-items:start}}
+.caixa{border:2px solid var(--amarelo);border-radius:24px;padding:1.8rem;background:linear-gradient(135deg,#251703,var(--carvao) 70%)}
+.caixa h3{font-size:2rem;margin-bottom:.5rem}.caixa p{color:var(--cinza);margin-bottom:1.3rem}
+details{border:2px solid var(--borda);border-radius:14px;background:var(--carvao);padding:.9rem 1.1rem;margin-bottom:.7rem}
+details[open]{border-color:var(--amarelo)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";color:var(--amarelo);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--cinza);margin-top:.6rem}
+
+/* flutuante */
+.flut{position:fixed;right:1rem;bottom:1rem;z-index:40;animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(88,101,242,.6)}50%{box-shadow:0 0 0 14px rgba(88,101,242,0)}}
+.flut{border-radius:99px}
+
+footer{border-top:1px solid var(--borda);padding:2rem 1rem 6rem;text-align:center;color:var(--cinza);font-size:.92rem}
+footer .marca{justify-content:center;margin-bottom:.6rem}
+footer small{display:block;margin-top:.4rem;opacity:.8}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#intro{display:none}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><img src="logo.png" alt=""><p class="titulo grad">MANESTORE</p></div>
+<div class="brilho"></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca titulo" href="#inicio" aria-label="Manestore, início"><img src="logo.png" alt=""><span><b>MANE</b><span class="grad">STORE</span></span></a>
+    <button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a class="l" href="#destaques">Destaques</a>
+      <a class="l" href="#categorias">Categorias</a>
+      <a class="l" href="#catalogo">Catálogo</a>
+      <a class="l" href="#avaliacoes">Avaliações</a>
+      <a class="l" href="#suporte">Suporte</a>
+      <a class="botao dc p" data-discord href="#" target="_blank" rel="noopener"><img src="discord.png" alt="">Discord</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="hero wrap">
+    <div>
+      <h1 class="titulo">Itens, contas e muito mais de Roblox, <span class="grad">bem baratos.</span></h1>
+      <p>Escolha o que você quer, chame a gente no Discord e pronto.</p>
+      <div class="cta">
+        <a class="botao" href="#catalogo">Explorar produtos</a>
+        <a class="botao dc" data-discord href="#" target="_blank" rel="noopener"><img src="discord.png" alt="">Entrar no Discord</a>
+        <a class="botao vazado" href="#suporte">Suporte</a>
+      </div>
+    </div>
+    <div class="palco">
+      <i class="estrela e1"></i><i class="estrela e2"></i><i class="estrela e3"></i>
+      <img src="logo.png" alt="Logo da Manestore: sacola laranja com a letra M e uma coroa">
+    </div>
+  </section>
+
+<div class="faixa" aria-hidden="true"><div>
+    <span>ITENS</span><span>CONTAS</span><span>FRUTAS</span><span>BEM BARATO</span><span>E MUITO MAIS</span>
+    <span>ITENS</span><span>CONTAS</span><span>FRUTAS</span><span>BEM BARATO</span><span>E MUITO MAIS</span>
+  </div></div>
+
+  <section id="destaques" class="sec wrap">
+    <h2 class="titulo">Produtos em <span class="grad">destaque</span></h2>
+    <p class="sub">Alguns dos nossos queridinhos. Preços e estoque chegam em breve.</p>
+    <div id="dest" class="grade g4"></div>
+  </section>
+
+  <section id="categorias" class="sec wrap">
+    <h2 class="titulo">Categorias</h2>
+    <p class="sub">Escolha por onde começar.</p>
+    <div class="grade g4">
+      <a class="cat glow rev" href="#catalogo" data-aba="contas"><span class="ico" aria-hidden="true">👤</span><h3 class="titulo">Contas</h3><p>Upadas até o nível máximo ou personalizadas.</p></a>
+      <a class="cat glow rev" style="--i:1" href="#catalogo" data-aba="frutas"><span class="ico" aria-hidden="true">🍇</span><h3 class="titulo">Frutas</h3><p>Das comuns às míticas.</p></a>
+      <div class="cat tr rev" style="--i:2"><span class="selo cinza">Em breve</span><span class="ico" aria-hidden="true">🎒</span><h3 class="titulo">Itens</h3><p>Itens para turbinar sua conta.</p></div>
+      <div class="cat tr rev" style="--i:3"><span class="selo cinza">Em breve</span><span class="ico" aria-hidden="true">🎮</span><h3 class="titulo">Mais jogos</h3><p>Novos jogos do Roblox a caminho.</p></div>
+    </div>
+  </section>
+
+  <section id="catalogo" class="sec wrap">
+    <h2 class="titulo">Catálogo</h2>
+    <p class="sub">Escolha o jogo e depois o tipo de produto.</p>
+    <div class="abas">
+      <button class="chip grande" aria-pressed="true">Blox Fruits</button>
+      <button class="chip grande" disabled title="Em breve">Mais jogos em breve</button>
+    </div>
+    <div class="abas" role="tablist" aria-label="Tipo de produto">
+      <button class="chip" role="tab" id="aba-frutas" data-aba="frutas" aria-selected="true">🍇 Frutas</button>
+      <button class="chip" role="tab" id="aba-contas" data-aba="contas" aria-selected="false">👤 Contas</button>
+    </div>
+
+    <div id="painel-frutas" class="painel" role="tabpanel" aria-labelledby="aba-frutas">
+      <div class="ferr">
+        <input id="busca" type="search" placeholder="Buscar fruta" aria-label="Buscar fruta">
+        <span id="chips" role="group" aria-label="Filtrar por raridade"></span>
+      </div>
+      <div id="lista" class="frutas"></div>
+      <p id="nada" class="nada">Nenhuma fruta com esse nome.</p>
+    </div>
+
+    <div id="painel-contas" class="painel" role="tabpanel" aria-labelledby="aba-contas" hidden>
+      <div class="grade g2">
+        <div class="conta glow"><span class="selo cinza">Em breve</span><h3 class="titulo">Upadas até o Lv Max</h3>
+          <ul><li>Nível máximo (2550)</li><li>Pronta para jogar</li><li>Preço baixo</li></ul></div>
+        <div class="conta glow"><span class="selo cinza">Em breve</span><h3 class="titulo">Personalizadas</h3>
+          <ul><li>Itens diferenciados</li><li>Montada do seu jeito</li><li>Combine os detalhes no Discord</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes" class="sec wrap">
+    <h2 class="titulo">Avaliações</h2>
+    <p class="sub">O que nossos clientes dizem.</p>
+    <div id="avals" class="grade g2"></div>
+  </section>
+
+  <section id="suporte" class="sec wrap">
+    <div class="sup">
+      <div class="caixa glow">
+        <h3 class="titulo">Precisa de <span class="grad">ajuda?</span></h3>
+        <p>Fale com a nossa equipe direto no Discord. Tire dúvidas, peça um produto ou acompanhe seu pedido.</p>
+        <a class="botao dc" data-discord href="#" target="_blank" rel="noopener"><img src="discord.png" alt="">Falar com o suporte</a>
+      </div>
+      <div>
+        <details><summary>Como faço um pedido?</summary><p>Escolha o que quer no catálogo e chame a gente no Discord. Lá combinamos tudo com você.</p></details>
+        <details><summary>O site tem pagamento?</summary><p>Ainda não. Por enquanto os pedidos são combinados pelo Discord.</p></details>
+        <details><summary>Posso pedir uma conta personalizada?</summary><p>Pode. Conte no Discord o que você quer e montamos do seu jeito.</p></details>
+        <details><summary>Quais jogos vocês atendem?</summary><p>Hoje atendemos Blox Fruits. Novos jogos do Roblox chegam em breve.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="botao dc flut" data-discord href="#" target="_blank" rel="noopener" aria-label="Suporte no Discord"><img src="discord.png" alt="">Suporte</a>
+
+<footer>
+  <a class="marca titulo" href="#inicio"><img src="logo.png" alt=""><span><b>MANE</b><span class="grad">STORE</span></span></a>
+  Itens • Contas • E muito mais!
+  <small>© <span id="ano">2026</span> Manestore. Não somos afiliados ao Roblox, à Roblox Corporation nem ao Blox Fruits.</small>
+</footer>
+
+<script>
+/* ===== CONFIGURAÇÃO: edite aqui ===== */
+var DISCORD_URL = "https://discord.gg/kXT72rFRMr";   // cole o link de convite do seu servidor entre as aspas
+
+/* Avaliações reais: adicione assim → {nome:"Fulano", nota:5, texto:"Chegou rápido!"} */
+var AVALIACOES = [];
+
+/* Frutas: [nome, raridade]. Para colocar preço use o campo preco, ex.: "R$ 5,00" */
+var FRUTAS = [
+ ["Buddha","lendario"],["Dragon","mitico"],["Dough","mitico"],["Kitsune","mitico"],["Leopard","mitico"],
+ ["Venom","mitico"],["Portal","lendario"],["Gravity","mitico"],["Pain","lendario"]
+].map(function(f){return {nome:f[0],raridade:f[1],preco:""}});
+
+/* Destaques: tipo "conta" usa emoji; tipo "fruta" usa o nome da fruta (ícone em img/frutas/) */
+var DESTAQUES = [
+ {tipo:"conta",nome:"Conta Lv Max",desc:"Upada até o nível 2550, pronta para jogar.",emoji:"👑",preco:""},
+ {tipo:"conta",nome:"Conta personalizada",desc:"Montada com itens diferenciados.",emoji:"🎨",preco:""},
+ {tipo:"fruta",nome:"Kitsune",desc:"Fruta mítica.",preco:""},
+ {tipo:"fruta",nome:"Leopard",desc:"Fruta mítica.",preco:""}
+];
+/* ===================================== */
+
+var ROTULO = {comum:"Comum",incomum:"Incomum",raro:"Raro",lendario:"Lendário",mitico:"Mítico"};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
+function icone(nome,raridade){
+  var o=el('div','orbe'),img=new Image();img.alt='Ícone da fruta '+nome;img.loading='lazy';
+  img.onerror=function(){var p=el('div','ph',nome.charAt(0));p.setAttribute('aria-hidden','true');o.replaceChildren(p)};
+  img.src='img/frutas/'+slug(nome)+'.png';o.appendChild(img);return o;
+}
+
+(function(){
+  /* Discord */
+  document.querySelectorAll('[data-discord]').forEach(function(a){
+    if(DISCORD_URL){a.href=DISCORD_URL}else{a.removeAttribute('href');a.classList.add('off');a.setAttribute('aria-disabled','true');a.title='Link do Discord em breve'}
+  });
+
+  /* Menu mobile */
+  var menu=document.getElementById('menu'),nav=document.getElementById('nav');
+  menu.addEventListener('click',function(){var a=nav.classList.toggle('aberto');menu.setAttribute('aria-expanded',a)});
+  nav.addEventListener('click',function(e){if(e.target.closest('a.l')){nav.classList.remove('aberto');menu.setAttribute('aria-expanded','false')}});
+
+  /* Destaques */
+  var dest=document.getElementById('dest');
+  DESTAQUES.forEach(function(p,i){
+    var c=el('article','prod glow rev');c.style.setProperty('--i',i);
+    var v=el('div','vis');v.appendChild(el('span','selo','Destaque'));
+    if(p.tipo==='fruta'){v.appendChild(icone(p.nome,'mitico'))}else{var e=el('span','emoji',p.emoji);e.setAttribute('aria-hidden','true');v.appendChild(e)}
+    var d=el('a','botao mini','Pedir no Discord');d.setAttribute('data-discord','');d.target='_blank';d.rel='noopener';
+    if(DISCORD_URL){d.href=DISCORD_URL}else{d.classList.add('off');d.setAttribute('aria-disabled','true')}
+    c.append(v,el('h3','titulo',p.nome),el('p','d',p.desc),el('p','preco',p.preco||'Preço em breve'),d);
+    dest.appendChild(c);
+  });
+
+  /* Abas do catálogo */
+  function aba(n){
+    ['frutas','contas'].forEach(function(k){
+      document.getElementById('painel-'+k).hidden=(k!==n);
+      document.getElementById('aba-'+k).setAttribute('aria-selected',k===n);
+    });
+  }
+  document.querySelectorAll('[data-aba]').forEach(function(b){b.addEventListener('click',function(){aba(b.getAttribute('data-aba'))})});
+
+  /* Frutas */
+  var lista=document.getElementById('lista'),busca=document.getElementById('busca'),chips=document.getElementById('chips'),nada=document.getElementById('nada'),filtro='todas';
+  FRUTAS.forEach(function(f){
+    var c=el('article','fruta R-'+f.raridade);c.dataset.nome=f.nome.toLowerCase();c.dataset.r=f.raridade;
+    var p=el('p','preco');if(f.preco){p.appendChild(el('b','',f.preco))}else{p.textContent='Preço em breve'}
+    c.append(el('div','fundo'),icone(f.nome,f.raridade),el('h3','titulo',f.nome),el('span','raridade',ROTULO[f.raridade]),p);
+    lista.appendChild(c);
+  });
+  [['todas','Todas']].concat(Object.keys(ROTULO).filter(function(k){return FRUTAS.some(function(f){return f.raridade===k})}).map(function(k){return [k,ROTULO[k]]})).forEach(function(par){
+    var b=el('button','chip',par[1]);b.type='button';b.setAttribute('aria-pressed',par[0]==='todas');
+    b.addEventListener('click',function(){filtro=par[0];chips.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});aplicar()});
+    chips.appendChild(b);chips.appendChild(document.createTextNode(' '));
+  });
+  function aplicar(){
+    var q=busca.value.trim().toLowerCase(),n=0;
+    lista.querySelectorAll('.fruta').forEach(function(c){
+      var ok=(filtro==='todas'||c.dataset.r===filtro)&&c.dataset.nome.indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)n++;
+    });
+    nada.style.display=n?'none':'block';
+  }
+  busca.addEventListener('input',aplicar);
+
+  /* Avaliações */
+  var av=document.getElementById('avals');
+  if(AVALIACOES.length){
+    AVALIACOES.forEach(function(a,i){
+      var n=Math.max(1,Math.min(5,a.nota||5)),c=el('article','aval glow rev');c.style.setProperty('--i',i);
+      var s=el('div','estrelas','★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n));s.setAttribute('aria-label',n+' de 5 estrelas');
+      c.append(s,el('p','',a.texto),el('p','quem',a.nome));av.appendChild(c);
+    });
+  }else{
+    av.style.display='block';
+    var v=el('div','vazia rev');var s=el('div','estrelas','★★★★★');s.setAttribute('aria-hidden','true');
+    var b=el('a','botao dc');b.setAttribute('data-discord','');b.target='_blank';b.rel='noopener';
+    var im=new Image();im.src='discord.png';im.alt='';b.append(im,'Avaliar no Discord');
+    if(DISCORD_URL){b.href=DISCORD_URL}else{b.classList.add('off')}
+    v.append(s,el('h3','titulo','Seja o primeiro a avaliar'),el('p','','Comprou com a gente? Conte como foi no nosso Discord.'),b);av.appendChild(v);
+  }
+
+  /* Brilho que segue o mouse */
+  document.addEventListener('pointermove',function(e){
+    var g=e.target.closest&&e.target.closest('.glow');if(!g)return;
+    var r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+
+  /* Revelar ao rolar */
+  var revs=document.querySelectorAll('.rev');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+    revs.forEach(function(r){io.observe(r)});
+  }else{revs.forEach(function(r){r.classList.add('in')})}
+
+  document.getElementById('ano').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
